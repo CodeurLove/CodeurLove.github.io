@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BONGO Amewuga Aimé – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface2: #eeeae2;
+      --ink: #1a1814;
+      --ink-muted: #6b6557;
+      --accent: #2d6a4f;
+      --accent2: #74c69d;
+      --accent-light: #d8f3dc;
+      --border: #ddd9d0;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(247,245,240,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--ink-muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 90px clamp(1.5rem, 6vw, 5rem) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 75% 50%, rgba(116,198,157,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(45,106,79,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--accent-light); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600;
+      padding: .35rem .85rem; border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-badge span { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: 1.05rem; font-weight: 300; color: var(--ink-muted);
+      max-width: 400px;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-ctas {
+      margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: .7rem 1.6rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 600;
+      text-decoration: none; transition: background .2s, transform .2s;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .btn-primary:hover { background: #245a40; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid var(--border); color: var(--ink);
+      padding: .7rem 1.6rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 500;
+      text-decoration: none; transition: border-color .2s, transform .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); transform: translateY(-2px); }
+
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: fadeIn .9s .2s ease both;
+      position: relative;
+    }
+    .avatar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex; align-items: center; gap: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; color: white; flex-shrink: 0;
+    }
+    .avatar-info h3 { font-size: 1rem; font-weight: 600; }
+    .avatar-info p { font-size: .85rem; color: var(--ink-muted); margin-top: .15rem; }
+    .avatar-info .location { font-size: .78rem; color: var(--ink-muted); margin-top: .3rem; display: flex; align-items: center; gap: .3rem; }
+
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .stat-card .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem; color: var(--accent);
+    }
+    .stat-card .label { font-size: .8rem; color: var(--ink-muted); margin-top: .2rem; }
+
+    /* ── SECTIONS COMMUNES ── */
+    section { padding: 5rem clamp(1.5rem, 6vw, 5rem); }
+    .section-label {
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .6rem;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .section-intro { color: var(--ink-muted); font-size: 1rem; margin-top: .6rem; max-width: 520px; }
+    .section-header { margin-bottom: 2.5rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--ink-muted); line-height: 1.8; margin-top: 1rem; font-size: .97rem; }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: .9rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.2rem;
+    }
+    .hi-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .hi-text strong { font-size: .9rem; display: block; }
+    .hi-text span { font-size: .82rem; color: var(--ink-muted); }
+
+    .about-quick h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .info-list li { display: flex; align-items: center; gap: .7rem; font-size: .9rem; }
+    .info-list .info-key { color: var(--ink-muted); font-size: .8rem; width: 90px; flex-shrink: 0; }
+    .info-list .info-val { font-weight: 500; }
+    .info-list a { color: var(--accent); text-decoration: none; }
+    .info-list a:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+    .skill-group {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .skill-group h4 {
+      font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skill-tag {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: .3rem .75rem;
+      font-size: .82rem; color: var(--ink); font-weight: 500;
+      transition: background .2s, border-color .2s;
+    }
+    .skill-tag:hover { background: var(--accent-light); border-color: var(--accent2); }
+    .skill-tag.base { opacity: .7; font-style: italic; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); border-top: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+    .project-banner {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .project-banner.flutter { background: linear-gradient(135deg, #e0f7ef 0%, #b7e4c7 100%); }
+    .project-banner.web    { background: linear-gradient(135deg, #e8f4fd 0%, #b8d8f3 100%); }
+    .project-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .project-meta { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+    .project-type {
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-light); padding: .25rem .6rem; border-radius: 5px;
+    }
+    .project-body h3 { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.2; }
+    .project-body p { font-size: .88rem; color: var(--ink-muted); margin-top: .5rem; line-height: 1.65; flex: 1; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .tech-tag {
+      font-size: .75rem; padding: .2rem .55rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 5px; color: var(--ink-muted);
+    }
+    .project-links { margin-top: 1.2rem; display: flex; gap: .7rem; }
+    .project-link {
+      font-size: .82rem; font-weight: 600; color: var(--accent);
+      text-decoration: none; display: inline-flex; align-items: center; gap: .3rem;
+      padding: .35rem .8rem; border: 1.5px solid var(--accent);
+      border-radius: 999px; transition: background .2s, color .2s;
+    }
+    .project-link:hover { background: var(--accent); color: white; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink);
+      color: white;
+    }
+    #contact .section-label { color: var(--accent2); }
+    #contact h2 { color: white; }
+    #contact .section-intro { color: rgba(255,255,255,0.55); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 2.5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: 1rem 1.2rem;
+      text-decoration: none; color: white;
+      transition: background .2s, transform .2s;
+    }
+    .contact-item:hover { background: rgba(255,255,255,.11); transform: translateX(4px); }
+    .contact-item .ci-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .ci-text strong { font-size: .85rem; display: block; color: rgba(255,255,255,.5); font-weight: 500; }
+    .ci-text span { font-size: .95rem; }
+    .contact-form { display: flex; flex-direction: column; gap: .9rem; }
+    .contact-form input, .contact-form textarea {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      color: white; padding: .85rem 1rem; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      outline: none; transition: border-color .2s;
+      resize: none;
+    }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,.3); }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent2); }
+    .contact-form textarea { min-height: 120px; }
+    .contact-form button {
+      background: var(--accent); color: white; border: none;
+      padding: .85rem; border-radius: 999px; font-size: .9rem;
+      font-weight: 600; font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .contact-form button:hover { background: #1e4d38; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,.35);
+      text-align: center; padding: 1.5rem;
+      font-size: .8rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(0.8); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">BAA.</a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span> Disponible pour opportunités</div>
+      <h1>BONGO<br><em>Amewuga</em><br>Aimé</h1>
+      <p class="hero-subtitle">Étudiant en Licence Mathématiques & Informatique — passionné par le développement logiciel et la donnée.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">↓ Voir mes projets</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="avatar-card">
+        <div class="avatar">BA</div>
+        <div class="avatar-info">
+          <h3>BONGO Amewuga Aimé</h3>
+          <p>Étudiant Licence Maths-Info</p>
+          <p class="location">📍 Lomé, Togo</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">2</div>
+          <div class="label">Projets réalisés</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">10+</div>
+          <div class="label">Technologies</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2</div>
+          <div class="label">Langages mobiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">∞</div>
+          <div class="label">Curiosité</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <div class="section-label">À propos</div>
+        <h2>Qui suis‑je ?</h2>
+        <p>Étudiant en Licence Mathématiques et Informatique, je combine rigueur analytique et créativité technique pour concevoir des solutions logicielles concrètes.</p>
+        <p>Mes projets universitaires m'ont permis de travailler sur des problèmes réels : améliorer la vie associative dans mon université avec <strong>StudentLife</strong>, ou imaginer une plateforme civique avec <strong>Ear of People</strong>.</p>
+        <p>Je suis en quête permanente d'apprentissage, que ce soit en développement mobile, en data science ou en algorithmique.</p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="hi-icon">📱</span>
+            <div class="hi-text">
+              <strong>Développement Mobile</strong>
+              <span>Applications Flutter/Dart orientées impact</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">🌐</span>
+            <div class="hi-text">
+              <strong>Développement Web</strong>
+              <span>Sites & plateformes à vocation sociale</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">📊</span>
+            <div class="hi-text">
+              <strong>Analyse de données</strong>
+              <span>Outils statistiques : SPSS, SPAD, R</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-quick reveal">
+        <h3>Informations</h3>
+        <ul class="info-list">
+          <li><span class="info-key">Nom</span><span class="info-val">BONGO Amewuga Aimé</span></li>
+          <li><span class="info-key">Formation</span><span class="info-val">Licence Maths & Informatique</span></li>
+          <li><span class="info-key">Université</span><span class="info-val">UCAO-UUT, Lomé</span></li>
+          <li><span class="info-key">Email</span><a href="mailto:amewugabongoaime@gmail.com" class="info-val">amewugabongoaime@gmail.com</a></li>
+          <li><span class="info-key">Téléphone</span><a href="tel:+22870752977" class="info-val">+228 70 75 29 77</a></li>
+          <li><span class="info-key">GitHub</span><a href="https://github.com/CodeurLove" target="_blank" class="info-val">github.com/CodeurLove</a></li>
+          <li><span class="info-key">Localisation</span><span class="info-val">Lomé, Togo 🇹🇬</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <div class="section-label">Compétences</div>
+      <h2>Ce que je maîtrise</h2>
+      <p class="section-intro">Un mélange de langages de programmation, d'outils de data science et de frameworks de développement.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h4>🌐 Web & Serveur</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag base">NoSQL (base)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>📱 Mobile & Logiciel</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Flutter</span>
+          <span class="skill-tag">Dart</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag base">C (base)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>📊 Data & Maths</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag base">R (base)</span>
+          <span class="skill-tag">SPSS</span>
+          <span class="skill-tag">SPAD</span>
+          <span class="skill-tag">SCPro</span>
+          <span class="skill-tag">LaTeX</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>🛠️ Outils & Méthodes</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Gestion de projet</span>
+          <span class="skill-tag">Rédaction scientifique</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header reveal">
+      <div class="section-label">Projets</div>
+      <h2>Mes réalisations</h2>
+      <p class="section-intro">Des projets concrets conçus pour résoudre des problèmes réels.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <!-- StudentLife -->
+      <div class="project-card">
+        <div class="project-banner flutter">📱</div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-type">Mobile App</span>
+          </div>
+          <h3>StudentLife</h3>
+          <p>Application mobile développée pour l'UCAO-UUT afin d'améliorer la gestion des clubs universitaires et la circulation d'informations au sein de l'établissement.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">Dart</span>
+            <span class="tech-tag">Firebase</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/CodeurLove/StudentLife" target="_blank" class="project-link">
+              ⌗ Code source
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ear of People -->
+      <div class="project-card">
+        <div class="project-banner web">🌍</div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-type">Web App</span>
+          </div>
+          <h3>Ear of People</h3>
+          <p>Plateforme web citoyenne permettant de collecter, analyser et transmettre les plaintes de la population aux organismes gouvernementaux concernés, à la manière d'une ONG numérique.</p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML/CSS</span>
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/CodeurLove/Ear-of-people" target="_blank" class="project-link">
+              ⌗ Code source
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2>Travaillons ensemble</h2>
+      <p class="section-intro">Un projet, une collaboration, une opportunité ? N'hésitez pas à me contacter.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <a href="mailto:amewugabongoaime@gmail.com" class="contact-item">
+          <span class="ci-icon">✉️</span>
+          <div class="ci-text">
+            <strong>Email</strong>
+            <span>amewugabongoaime@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+22870752977" class="contact-item">
+          <span class="ci-icon">📞</span>
+          <div class="ci-text">
+            <strong>Téléphone</strong>
+            <span>+228 70 75 29 77</span>
+          </div>
+        </a>
+        <a href="https://github.com/CodeurLove" target="_blank" class="contact-item">
+          <span class="ci-icon">🐙</span>
+          <div class="ci-text">
+            <strong>GitHub</strong>
+            <span>github.com/CodeurLove</span>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <span class="ci-icon">📍</span>
+          <div class="ci-text">
+            <strong>Localisation</strong>
+            <span>Lomé, Togo 🇹🇬</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text"     placeholder="Votre nom"    required />
+        <input type="email"    placeholder="Votre email"  required />
+        <input type="text"     placeholder="Objet"        />
+        <textarea              placeholder="Votre message…" required></textarea>
+        <button type="submit">Envoyer le message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 BONGO Amewuga Aimé — Conçu avec soin &amp; hébergé sur <a href="https://github.com/CodeurLove" target="_blank">GitHub Pages</a></p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+
+    // Form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ Message envoyé !';
+      btn.style.background = '#1e4d38';
+      setTimeout(() => {
+        btn.textContent = 'Envoyer le message →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
